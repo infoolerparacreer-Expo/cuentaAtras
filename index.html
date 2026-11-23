@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>La actividad comienza pronto</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        #contador { font-size: 3em; font-weight: bold; color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <h1>La inscripción se abrirá en:</h1>
+    <div id="contador">Calculando...</div>
+
+    <script>
+        // 1. CONFIGURA AQUÍ LA FECHA Y HORA DE APERTURA (formato AAAA-MM-DDTHH:MM:SS)
+        const fechaApertura = new Date('2026-12-01T10:00:00').getTime();
+
+        // 2. CONFIGURA AQUÍ LA URL DE TU GOOGLE FORM
+        const urlFormulario = 'https://docs.google.com/forms/d/e/TU_ID_AQUI/viewform';
+
+        const elementoContador = document.getElementById('contador');
+        const intervalo = setInterval(function() {
+            const ahora = new Date().getTime();
+            const distancia = fechaApertura - ahora;
+
+            if (distancia < 0) {
+                clearInterval(intervalo);
+                elementoContador.innerHTML = "¡Ya está abierto! Redirigiendo...";
+                // Redirección automática al llegar a cero
+                window.location.href = urlFormulario;
+                return;
+            }
+
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            elementoContador.innerHTML = `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+        }, 1000);
+    </script>
+</body>
+</html>
