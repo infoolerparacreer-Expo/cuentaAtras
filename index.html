@@ -2,22 +2,131 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>La actividad comienza pronto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Perfumería - Cuenta atrás</title>
+    <!-- Importamos una fuente similar a la del museo -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
-        #contador { font-size: 3em; font-weight: bold; color: #2c3e50; }
+        :root {
+            --amarillo-museo: #d6ca44; /* Color aproximado del fondo del banner */
+            --gris-oscuro: #333333;
+            --morado-perfumeria: #a64d79; /* Aproximado del logo "perfumería" */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--gris-oscuro);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .banner-container {
+            width: 100%;
+            max-width: 840px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .banner-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px; /* Opcional, para suavizar bordes */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .countdown-section {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--amarillo-museo);
+            padding: 40px 20px;
+            margin-top: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #contador {
+            font-family: 'Space Mono', monospace;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gris-oscuro);
+            background-color: #ffffff;
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 8px;
+            border: 2px solid var(--gris-oscuro);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .info-extra {
+            font-size: 1rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .info-extra a {
+            color: var(--morado-perfumeria);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .info-extra a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            #contador {
+                font-size: 2.5rem;
+                padding: 10px 15px;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <h1>La inscripción se abrirá en:</h1>
-    <div id="contador">Calculando...</div>
+
+    <!-- Contenedor para el banner del taller -->
+    <div class="banner-container">
+        <!-- REEMPLAZA 'banner-taller.jpg' por la ruta a tu imagen -->
+        <img src="banner-taller.jpg" alt="Banner del Taller de Perfumería: De la naturaleza al perfume">
+    </div>
+
+    <!-- Sección de la cuenta atrás con los colores del museo -->
+    <div class="countdown-section">
+        <h1>La inscripción se abrirá en:</h1>
+        <div id="contador">Calculando...</div>
+        <p class="info-extra">
+            El formulario estará disponible el <strong>2 de diciembre de 2026 a las 12:00h</strong>.<br>
+            ¡Prepárate para descubrir los aromas de la naturaleza!
+        </p>
+    </div>
 
     <script>
-        // 1. CONFIGURA AQUÍ LA FECHA Y HORA DE APERTURA (formato AAAA-MM-DDTHH:MM:SS)
-        const fechaApertura = new Date('2026-12-01T10:00:00').getTime();
+        // 1. FECHA Y HORA DE APERTURA
+        const fechaApertura = new Date('2026-12-02T12:00:00').getTime();
 
-        // 2. CONFIGURA AQUÍ LA URL DE TU GOOGLE FORM
-        const urlFormulario = 'https://docs.google.com/forms/d/e/TU_ID_AQUI/viewform';
+        // 2. URL DEL FORMULARIO DE GOOGLE
+        const urlFormulario = 'https://docs.google.com/forms/d/e/1FAIpQLSd5BAr39ayD7gH6_D5xJGAFoE0wCsisr26652LbAwTkh-ysEg/viewform?usp=dialog';
 
         const elementoContador = document.getElementById('contador');
         const intervalo = setInterval(function() {
@@ -27,7 +136,6 @@
             if (distancia < 0) {
                 clearInterval(intervalo);
                 elementoContador.innerHTML = "¡Ya está abierto! Redirigiendo...";
-                // Redirección automática al llegar a cero
                 window.location.href = urlFormulario;
                 return;
             }
